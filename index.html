@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CableCAD - 線材規格設計程式</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🔌 CableCAD</h1>
+            <p>線材規格設計程式</p>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel - Settings -->
+            <div class="settings-panel">
+                <div class="settings-scroll">
+                    <!-- Cable Specification -->
+                    <section class="settings-section">
+                        <h2>📏 線材規格</h2>
+                        <div class="form-group">
+                            <label>線材型號</label>
+                            <input type="text" id="cableSpec" placeholder="例如：RVV（8P * 24AWG）* 50條"
+                                value="RVV（8P * 24AWG）* 50條">
+                        </div>
+                        <div class="form-group">
+                            <label>總長度 (mm)</label>
+                            <input type="number" id="cableLength" value="1000" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>線材顏色</label>
+                            <input type="color" id="cableColor" value="#000000">
+                        </div>
+                    </section>
+
+                    <!-- Left Connector -->
+                    <section class="settings-section">
+                        <h2>🔌 左側連接器</h2>
+                        <div class="form-group">
+                            <label>連接器型號</label>
+                            <input type="text" id="leftConnectorModel" placeholder="例如：KSS ET0.26-8LE"
+                                value="KSS ET0.26-8LE">
+                        </div>
+                        <div class="form-group">
+                            <label>連接器圖片</label>
+                            <input type="file" id="leftConnectorImage" accept="image/*">
+                            <div id="leftImagePreview" class="image-preview"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>圖片旋轉</label>
+                            <select id="leftRotation" class="form-select">
+                                <option value="0">0° (不旋轉)</option>
+                                <option value="90">90° (順時針)</option>
+                                <option value="180">180° (倒轉)</option>
+                                <option value="270">270° (逆時針)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>圖片鏡像</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="leftFlipH">
+                                    <span>水平翻轉</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="leftFlipV">
+                                    <span>垂直翻轉</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>出線數量</label>
+                            <input type="number" id="leftPinCount" value="8" min="1" max="20">
+                        </div>
+                        <div class="form-group">
+                            <label>針腳定義</label>
+                            <div id="leftPinDefinitions" class="pin-definitions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>備註</label>
+                            <textarea id="leftConnectorNote"
+                                placeholder="例如：GX16的5線套必須夾住線芯及鐵絲網套上">GX16的5線套必須夾住線芯及鐵絲網套上</textarea>
+                        </div>
+                    </section>
+
+                    <!-- Left Heat Shrink -->
+                    <section class="settings-section">
+                        <h2>🔵 左側熱縮套管</h2>
+                        <div class="form-group">
+                            <label>顏色</label>
+                            <input type="color" id="leftShrinkColor" value="#4A90E2">
+                        </div>
+                        <div class="form-group">
+                            <label>長度 (mm)</label>
+                            <input type="number" id="leftShrinkLength" value="100" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>備註</label>
+                            <input type="text" id="leftShrinkNote" placeholder="熱縮套管備註">
+                        </div>
+                    </section>
+
+                    <!-- Right Connector -->
+                    <section class="settings-section">
+                        <h2>🔌 右側連接器</h2>
+                        <div class="form-group">
+                            <label>連接器型號</label>
+                            <input type="text" id="rightConnectorModel" placeholder="例如：SM2.54-3P"
+                                value="SM2.54-3P(母頭)">
+                        </div>
+                        <div class="form-group">
+                            <label>連接器圖片</label>
+                            <input type="file" id="rightConnectorImage" accept="image/*">
+                            <div id="rightImagePreview" class="image-preview"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>圖片旋轉</label>
+                            <select id="rightRotation" class="form-select">
+                                <option value="0">0° (不旋轉)</option>
+                                <option value="90">90° (順時針)</option>
+                                <option value="180">180° (倒轉)</option>
+                                <option value="270">270° (逆時針)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>圖片鏡像</label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="rightFlipH">
+                                    <span>水平翻轉</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="rightFlipV">
+                                    <span>垂直翻轉</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>出線數量</label>
+                            <input type="number" id="rightPinCount" value="8" min="1" max="20">
+                        </div>
+                        <div class="form-group">
+                            <label>針腳定義</label>
+                            <div id="rightPinDefinitions" class="pin-definitions"></div>
+                        </div>
+                        <div class="form-group">
+                            <label>備註</label>
+                            <textarea id="rightConnectorNote" placeholder="連接器備註"></textarea>
+                        </div>
+                    </section>
+
+                    <!-- Right Heat Shrink -->
+                    <section class="settings-section">
+                        <h2>🔵 右側熱縮套管</h2>
+                        <div class="form-group">
+                            <label>顏色</label>
+                            <input type="color" id="rightShrinkColor" value="#4A90E2">
+                        </div>
+                        <div class="form-group">
+                            <label>長度 (mm)</label>
+                            <input type="number" id="rightShrinkLength" value="100" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>備註</label>
+                            <input type="text" id="rightShrinkNote" placeholder="熱縮套管備註">
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- Right Panel - Preview -->
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <h2>📊 圖面預覽</h2>
+                    <div class="export-buttons">
+                        <button id="exportPNG" class="btn btn-primary">💾 匯出 PNG</button>
+                        <button id="exportJPG" class="btn btn-secondary">💾 匯出 JPG</button>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="cableCanvas"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,36 @@
+# 編輯器和臨時檔案
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 備份檔案
+*.backup
+*_backup.*
+*.bak
+
+# 測試檔案
+*_test.html
+*_template.html
+newdraw.txt
+
+# 縮圖和暫存檔
+Thumbs.db
+*.tmp
+*.temp
+
+# Node modules (如果未來需要)
+node_modules/
+package-lock.json
+
+# 日誌檔案
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 作業系統檔案
+.DS_Store
+desktop.ini
